@@ -1,4 +1,5 @@
-const BASE = '/api/v1';
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const BASE = `${API_ORIGIN}/api/v1`;
 const TOKEN_KEY = 'pw_token';
 
 export const tokenStore = {
