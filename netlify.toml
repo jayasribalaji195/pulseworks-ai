@@ -1,0 +1,16 @@
+# The deployable site is the Vite + React app in client/.
+# (server/ is a separate Express + MongoDB API and is not built here.)
+[build]
+  base = "client"
+  # Install from the lockfile first so the vite binary is available.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The client uses BrowserRouter, so deep links like /admin must serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
